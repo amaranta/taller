@@ -14,6 +14,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,.gris:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 a{color:inherit}
 /* móvil */
+.sindatos{border:3px solid var(--ink);background:var(--acc);border-radius:14px;padding:10px 14px;font-weight:700;font-size:16px;margin:14px 0 4px}
 .sc .bur{border-radius:16px;padding:10px 14px;margin:8px 0;max-width:88%;font-size:16px;line-height:1.45}
 .sc .yo{background:var(--acc);margin-left:auto}.sc .ia{background:var(--soft)}
 .sc .who{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#555}
@@ -165,6 +166,8 @@ function receta(x){
  scrollTo(0,0);
 }
 
+const SINDATOS={voz:1,ficha:1,'dos-horas':1,plantones:1,presupuesto:1,precio:1,flojos:1,'se-pasan':1,'decido-solo':1,'sin-contestar':1};
+const avisoDatos=id=>id==='papeleo'?'<p class="sindatos">En la foto no hace falta que salgan nombres, teléfonos ni DNI.</p>':SINDATOS[id]?'<p class="sindatos">No hace falta que pongas nombres, teléfonos ni DNI.</p>':'';
 function recetaTH(x){
  const pasos=x.pasos&&x.pasos.length?`<ol class="pasos-m">${x.pasos.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:`<ol class="pasos-m"><li>Toca <b>Copiar</b>. No hace falta cambiar nada.</li><li>Sal del navegador y abre la app de Claude.</li><li>Empieza un <b>chat nuevo</b>.</li><li>Mantén el dedo en la caja de escribir hasta que salga <b>Pegar</b>, tócalo y envía.</li><li>Claude te preguntará lo que falta, de una cosa en una. Contesta con el micrófono, como si mandaras un audio.</li></ol>`;
  const metodo=x.id==='ficha'?'':`<div class="met-m">${METODO.map((p,i)=>`<div><b>${i+1}. ${p[0]}</b>${esc(p[1])}</div>`).join('')}</div>`;
@@ -174,7 +177,7 @@ function recetaTH(x){
  ${ico(x.id,'hero')}<h1>${esc(x.t)}</h1><p class="escena">${esc(x.e)}</p>
  <div class="acoge">${x.a.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
  <div class="aprende"><b>Lo que aprendes</b>${esc(x.ap)}</div>
- ${bloque(x.ml,x.m,'msj',nota1)}
+ ${avisoDatos(x.id)}${bloque(x.ml,x.m,'msj',nota1)}
  ${x.m2?bloque(x.m2l,x.m2,'msjb','Sin abrir otro chat. Cópialo tal cual: Claude te preguntará qué corregir.'):''}
  <p class="peq">${x.id==='ficha'?'Paso a paso:':'Cómo pegarlo en tu IA:'}</p>${pasos}
  <p class="cuida">Cuenta lo que quieras y guárdate lo que quieras. La salud y los datos de otras personas, mejor fuera.</p>
@@ -281,6 +284,7 @@ function sinContestar(){
  <p><span class="eti">Ejemplo inventado</span> <a href="#scprueba" onclick="event.preventDefault();document.getElementById('scprueba').scrollIntoView({behavior:'smooth'})" style="font-size:15px;font-weight:700;margin-left:8px">Ir a probar con el tuyo</a></p>
  <div id="scej">${SC_EJ.map(b=>`<div class="bur ${b[0]}"><span class="who">${b[1]}</span>${esc(b[2]).replace(/\n/g,'<br>')}</div>`).join('')}</div>
  <h2 id="scprueba">Prueba con el tuyo</h2>
+ ${avisoDatos('sin-contestar')}
  <button class="copiar" id="scbtn">Copiar el mensaje</button>
  <ol class="scp"><li>Abre tu IA (Claude, ChatGPT u otra) y empieza un chat nuevo. Si no tienes ninguna, entra en <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> desde el navegador y crea una cuenta gratis.</li>
  <li>Mantén el dedo en el cuadro de escribir, toca Pegar y envía. Después contesta lo que te pregunte, como te salga.</li></ol>
